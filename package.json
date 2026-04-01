@@ -1,0 +1,15 @@
+{
+  "name": "ecu-demo",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev:desktop": "pnpm --filter @ecu-demo/desktop dev",
+    "build:desktop": "pnpm --filter @ecu-demo/desktop build",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  }
+}

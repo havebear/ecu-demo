@@ -39,6 +39,7 @@ ecu-demo/
         tauri.conf.json
       package.json
   packages/
+    app-services/
     editor-core/
     schematic-domain/
     pcb-domain/
@@ -67,7 +68,15 @@ ecu-demo/
 - 吸附与命中
 - 工具状态机
 
-### 4.2 `packages/schematic-domain`
+### 4.2 `packages/app-services`
+
+负责：
+
+- 定义 `ProjectRepository`、`LibraryRepository`、`RuleService`、`ExportService`
+- 提供 `mock` 实现与真实实现的统一入口
+- 屏蔽 UI 对 `Tauri command` 或未来远端 API 的直接依赖
+
+### 4.3 `packages/schematic-domain`
 
 负责：
 
@@ -76,7 +85,7 @@ ecu-demo/
 - ERC 基础规则
 - 符号实例与引脚语义
 
-### 4.3 `packages/pcb-domain`
+### 4.4 `packages/pcb-domain`
 
 负责：
 
@@ -85,7 +94,7 @@ ecu-demo/
 - 网络与布局映射
 - 基础 DRC
 
-### 4.4 `packages/file-format`
+### 4.5 `packages/file-format`
 
 负责：
 
@@ -94,7 +103,7 @@ ecu-demo/
 - migration
 - JSON 校验
 
-### 4.5 `packages/export-core`
+### 4.6 `packages/export-core`
 
 负责：
 
@@ -102,7 +111,7 @@ ecu-demo/
 - Gerber / Excellon 导出
 - 坐标文件导出
 
-### 4.6 `packages/ui-canvas`
+### 4.7 `packages/ui-canvas`
 
 负责：
 
@@ -139,6 +148,7 @@ Tauri 负责：
 - 后续系统级能力接入
 
 前端不要直接依赖 Node 风格文件系统接口，应通过 Tauri command 或插件边界完成。
+前端页面也不要直接依赖 `invoke`，而是通过应用服务层调用。
 
 ## 7. 开发阶段建议
 
@@ -147,6 +157,7 @@ Tauri 负责：
 建立以下能力：
 
 - workspace 基础结构
+- 应用服务接口和 `mock` 实现
 - 原理图文档模型
 - 画布基础交互
 - 工程保存/加载
@@ -183,6 +194,7 @@ Tauri 负责：
 - 配置 Tauri + React + TypeScript
 - 搭建主窗口和工作区布局
 - 建立共享类型包
+- 建立 `app-services` 接口与 `mock` 适配器
 
 ### 第 2 周
 
@@ -205,6 +217,7 @@ Tauri 负责：
 ## 9. 关键工程约束
 
 - 不要把 UI 组件直接耦合到领域模型修改逻辑
+- 不要让页面组件直接调用 `Tauri invoke`
 - 不要先做大而全的元件库管理界面
 - 不要在没有统一命令系统前堆交互功能
 - 不要把文件格式写死在 UI 组件内部

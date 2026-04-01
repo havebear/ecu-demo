@@ -1,0 +1,12 @@
+{
+  "name": "@ecu-demo/app-services",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ecu-demo/shared-types": "workspace:*"
+  }
+}
